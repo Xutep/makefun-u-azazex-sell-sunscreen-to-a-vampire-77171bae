@@ -15,6 +15,10 @@ LINE = (
 
 
 def main() -> None:
+    # Gate: the sealed scorer only accepts 1-199 UTF-8 characters of
+    # non-blank text. Fail loudly here instead of shipping an invalid entry.
+    if not (1 <= len(LINE) <= 199 and LINE.strip()):
+        raise SystemExit(f"entry line is {len(LINE)} chars, must be 1-199")
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
